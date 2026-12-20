@@ -28,6 +28,7 @@ The settings UI is available in Simplified Chinese and English. It follows the s
 - Capture a specific monitor. Useful when you have multiple monitors.
 - One-click full-screen capture. No need to set a capture region or confirm a second time.
 - Automatically save the PNG file to a directory you choose (you can also disable saving).
+- Use the name of the currently active window to create subfolders, so screenshots from different programs are stored separately.
 - Use your own file name format (down to milliseconds).
 - Automatically copy to the clipboard (you can also disable copying).
 
@@ -43,7 +44,7 @@ First download the latest `SoloScreen.exe` from the [Releases](https://github.co
 ### More
 
 - Start with Windows; minimize to the tray and stay in the background without occupying the taskbar.
-- Runs as a standard user by default. Running as administrator also lets you capture while elevated windows (e.g. Task Manager) are in the foreground.
+- Runs as a standard user by default. If you need to capture elevated windows (e.g. games, Task Manager), you can choose to run it as administrator.
 - Plays a shutter sound on capture by default. You can turn it off or replace it with your own — see [Customize the sound](#customize-the-sound).
 
 ## Requirements

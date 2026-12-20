@@ -54,6 +54,7 @@ internal static class Strings
         "Placeholders: $YYYY $MM $DD $hh $mm $ss $fff (year/month/day/hour/minute/second/millisecond), saved as PNG.");
 
     public static string SaveFileCheck => T("截图时保存文件", "Save file when capturing");
+    public static string SubfolderByProgramCheck => T("使用前台程序的名称建立子文件夹", "Create a subfolder named after the foreground program");
     public static string CopyCheck => T("截图时复制到剪贴板", "Copy to clipboard when capturing");
     public static string SoundCheck => T("截图时播放音效", "Play sound when capturing");
     public static string NotifyCheck => T("截图后显示系统通知", "Show notification after capture");

@@ -46,6 +46,12 @@ internal sealed class SettingsForm : Form
         Margin = new Padding(3, 6, 3, 6),
     };
     private readonly CheckBox _saveFileCheck = new() { Text = "截图时保存文件", AutoSize = true };
+    private readonly CheckBox _subfolderCheck = new()
+    {
+        Text = "使用前台程序的名称建立子文件夹",
+        AutoSize = true,
+        Margin = new Padding(20, 3, 3, 3),
+    };
     private readonly CheckBox _copyCheck = new() { Text = "截图时复制到剪贴板", AutoSize = true };
     private readonly CheckBox _soundCheck = new() { Text = "截图时播放音效", AutoSize = true };
     private readonly CheckBox _notifyCheck = new() { Text = "截图后显示系统通知", AutoSize = true };
@@ -115,6 +121,7 @@ internal sealed class SettingsForm : Form
         _dirBox.TextChanged += (_, _) => MarkDirty();
         _patternBox.TextChanged += (_, _) => MarkDirty();
         _saveFileCheck.CheckedChanged += (_, _) => MarkDirty();
+        _subfolderCheck.CheckedChanged += (_, _) => MarkDirty();
         _copyCheck.CheckedChanged += (_, _) => MarkDirty();
         _soundCheck.CheckedChanged += (_, _) => MarkDirty();
         _notifyCheck.CheckedChanged += (_, _) => MarkDirty();
@@ -129,6 +136,7 @@ internal sealed class SettingsForm : Form
         _dirBox.Enabled = on;
         _browseBtn.Enabled = on;
         _patternBox.Enabled = on;
+        _subfolderCheck.Enabled = on;
     }
 
     /// <summary>把当前语言的文本赋给所有静态控件。</summary>
@@ -144,6 +152,7 @@ internal sealed class SettingsForm : Form
         _hotkeyBtn.Text = Strings.SetHotkeyBtn;
         _browseBtn.Text = Strings.BrowseBtn;
         _saveFileCheck.Text = Strings.SaveFileCheck;
+        _subfolderCheck.Text = Strings.SubfolderByProgramCheck;
         _copyCheck.Text = Strings.CopyCheck;
         _soundCheck.Text = Strings.SoundCheck;
         _notifyCheck.Text = Strings.NotifyCheck;
@@ -209,17 +218,18 @@ internal sealed class SettingsForm : Form
         table.Controls.Add(_patternHint, 0, 5);
         table.SetColumnSpan(_patternHint, 3);
 
-        // 行 6~7：截图时的两个开关（紧跟文件名设置之后）
+        // 行 6~8：截图时的开关（“保存文件”及其子选项，紧跟文件名设置之后）
         AddFullRow(table, 6, _saveFileCheck);
-        AddFullRow(table, 7, _copyCheck);
+        AddFullRow(table, 7, _subfolderCheck);
+        AddFullRow(table, 8, _copyCheck);
 
-        // 行 8~11：其余复选项
-        AddFullRow(table, 8, _soundCheck);
-        AddFullRow(table, 9, _notifyCheck);
-        AddFullRow(table, 10, _autoStartCheck);
-        AddFullRow(table, 11, _startMinimizedCheck);
+        // 行 9~12：其余复选项
+        AddFullRow(table, 9, _soundCheck);
+        AddFullRow(table, 10, _notifyCheck);
+        AddFullRow(table, 11, _autoStartCheck);
+        AddFullRow(table, 12, _startMinimizedCheck);
 
-        // 行 12：当前权限状态 +（普通用户时）提权按钮
+        // 行 13：当前权限状态 +（普通用户时）提权按钮
         var permissionRow = new FlowLayoutPanel
         {
             AutoSize = true,
@@ -230,11 +240,11 @@ internal sealed class SettingsForm : Form
         };
         permissionRow.Controls.Add(_permissionLabel);
         permissionRow.Controls.Add(_elevateButton);
-        table.Controls.Add(permissionRow, 0, 12);
+        table.Controls.Add(permissionRow, 0, 13);
         table.SetColumnSpan(permissionRow, 3);
 
-        // 行 13：管理员权限说明
-        table.Controls.Add(_adminHint, 0, 13);
+        // 行 14：管理员权限说明
+        table.Controls.Add(_adminHint, 0, 14);
         table.SetColumnSpan(_adminHint, 3);
 
         root.Controls.Add(table, 0, 0);
@@ -369,6 +379,7 @@ internal sealed class SettingsForm : Form
             ? FileNameBuilder.DefaultPattern
             : _config.FileNamePattern;
         _saveFileCheck.Checked = _config.SaveFile;
+        _subfolderCheck.Checked = _config.CreateSubfolderByForegroundWindow;
         _copyCheck.Checked = _config.CopyToClipboard;
         _soundCheck.Checked = _config.PlaySound;
         _notifyCheck.Checked = _config.ShowNotification;
@@ -471,6 +482,7 @@ internal sealed class SettingsForm : Form
         _config.Hotkey = _hotkey;
         _config.SaveDirectory = dir;
         _config.SaveFile = saveFile;
+        _config.CreateSubfolderByForegroundWindow = _subfolderCheck.Checked;
         _config.CopyToClipboard = copyToClipboard;
         _config.PlaySound = _soundCheck.Checked;
         _config.ShowNotification = _notifyCheck.Checked;

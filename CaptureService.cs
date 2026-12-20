@@ -20,6 +20,11 @@ internal static class CaptureService
 
     public static CaptureResult CaptureAndSave(AppConfig cfg)
     {
+        // 前台程序名称要在截屏前取，保证对应的是按下快捷键时最前面的窗口
+        string? foregroundProgram = cfg.SaveFile && cfg.CreateSubfolderByForegroundWindow
+            ? ForegroundWindowUtil.GetForegroundProgramName()
+            : null;
+
         var screen = ResolveScreen(cfg.ScreenDevice);
         var bounds = screen.Bounds;
 
@@ -39,6 +44,15 @@ internal static class CaptureService
         if (cfg.SaveFile)
         {
             var targetDir = cfg.GetSaveDirectory();
+
+            // 可选：以当前前台程序的名称建立子文件夹（清洗后为空则回退到保存目录本身）
+            if (cfg.CreateSubfolderByForegroundWindow)
+            {
+                string folderName = FileNameBuilder.BuildFolderName(foregroundProgram);
+                if (folderName.Length > 0)
+                    targetDir = Path.Combine(targetDir, folderName);
+            }
+
             bool dirReady = false;
             try
             {

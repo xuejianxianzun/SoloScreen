@@ -17,6 +17,12 @@ internal sealed class AppConfig
     /// <summary>截图时是否保存到文件。</summary>
     public bool SaveFile { get; set; } = true;
 
+    /// <summary>
+    /// 保存文件时，是否在保存目录下以当前前台窗口所属程序的名称建立子文件夹。
+    /// 默认关闭；旧版本的 config.json 中没有这一项，反序列化后保持默认值 false。
+    /// </summary>
+    public bool CreateSubfolderByForegroundWindow { get; set; }
+
     /// <summary>截图时是否复制到剪贴板。</summary>
     public bool CopyToClipboard { get; set; } = true;
 
